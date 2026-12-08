@@ -14,7 +14,7 @@
 @font-face{font-family:AQ;src:url(amiri-quran.woff2) format("woff2");font-display:swap}
 @font-face{font-family:TJ;src:url(tajawal-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:TJ;src:url(tajawal-700.woff2) format("woff2");font-weight:700;font-display:swap}
-:root{--bg:#0a1730;--bg2:#0f2142;--card:#132a52;--line:#24406e;--tx:#f3efe2;--mu:#a9b6cf;--gold:#d8b45a;--gold2:#f1d48a;--gr:#3ccf8e;--page:#0e1f3d;--pagetx:#f6f0dc;--shadow:0 10px 30px rgba(0,0,0,.35)}
+:root{--em:#2bb673;--tl:#22b8cf;--vi:#8b7cf6;--co:#f4845f;--am:#f5b041;--bg:#0a1730;--bg2:#0f2142;--card:#132a52;--line:#24406e;--tx:#f3efe2;--mu:#a9b6cf;--gold:#d8b45a;--gold2:#f1d48a;--gr:#3ccf8e;--page:#0e1f3d;--pagetx:#f6f0dc;--shadow:0 10px 30px rgba(0,0,0,.35)}
 [data-th=light]{--bg:#efe6d2;--bg2:#e6dabf;--card:#fbf6ea;--line:#d9c9a3;--tx:#2b2418;--mu:#7a6c52;--gold:#a87b20;--gold2:#c79a3c;--gr:#1f9d63;--page:#fdf8ea;--pagetx:#1d1a12;--shadow:0 8px 24px rgba(80,60,20,.15)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 TJ,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
@@ -22,7 +22,9 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 button,select,input,textarea{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* header */
-.top{padding:calc(14px + env(safe-area-inset-top)) 16px 14px;background:radial-gradient(120% 140% at 100% 0,var(--card),var(--bg) 70%);border-bottom:1px solid var(--line)}
+.top{padding:calc(14px + env(safe-area-inset-top)) 16px 14px;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2756%27 height=%2756%27%3E%3Cpath d=%27M28 4l7 17 17 7-17 7-7 17-7-17-17-7 17-7z%27 fill=%27none%27 stroke=%27%23fff%27 stroke-opacity=%27.07%27 stroke-width=%271.5%27/%3E%3C/svg%3E"),linear-gradient(135deg,#0f5d52,#0b2e4f 55%,#251f55);border-bottom:1px solid var(--line);color:#fff}
+[data-th=light] .top{background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2756%27 height=%2756%27%3E%3Cpath d=%27M28 4l7 17 17 7-17 7-7 17-7-17-17-7 17-7z%27 fill=%27none%27 stroke=%27%23a87b20%27 stroke-opacity=%27.15%27 stroke-width=%271.5%27/%3E%3C/svg%3E"),linear-gradient(135deg,#f6e7bd,#e9f3ea 60%,#e6e0f5);color:var(--tx)}
+.top .dg{color:inherit;opacity:.8}
 .dates{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .dh{font-weight:700;font-size:17px;color:var(--gold2)}
 .dg{font-size:13.5px;color:var(--mu)}
@@ -111,6 +113,23 @@ textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-ra
 .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}.bd{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;filter:grayscale(1);opacity:.45}.bd.on{filter:none;opacity:1;border-color:var(--gold)}.bd span{font-size:28px;display:block}.bd b{display:block;font-size:13.5px}.bd small{display:block;font-size:11.5px;color:var(--mu);line-height:1.4}
 .ay.wk .w{text-decoration:underline dotted #e5534b;text-underline-offset:8px}
 .rate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.rate .b0{background:var(--gr);border-color:var(--gr);color:#04220f;font-weight:700}.rate .b1{background:#e0a030;border-color:#e0a030;color:#2a1a00;font-weight:700}.rate .b2{background:#e5534b;border-color:#e5534b;color:#fff;font-weight:700}
+.card{animation:up .5s both}.card:nth-child(2){animation-delay:.06s}.card:nth-child(3){animation-delay:.12s}.card:nth-child(4){animation-delay:.18s}.card:nth-child(5){animation-delay:.24s}.card:nth-child(n+6){animation-delay:.3s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.btn,.qa,.st,.jc,.srow{transition:transform .15s}.btn:active,.qa:active,.st:active,.jc:active{transform:scale(.96)}
+.herocard{background:linear-gradient(135deg,color-mix(in srgb,var(--em) 30%,var(--card)),var(--card) 55%,color-mix(in srgb,var(--vi) 22%,var(--card)));border-color:color-mix(in srgb,var(--em) 40%,var(--line))}
+.greet{font-size:20px;font-weight:700;margin-bottom:2px}
+.ring circle.pr{transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)}
+.qas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.qa{border:0;border-radius:18px;padding:12px 4px;cursor:pointer;color:#fff;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;font-weight:700;box-shadow:var(--shadow);min-height:84px;justify-content:center}
+.qa svg{width:26px;height:26px}
+.qa.q1{background:linear-gradient(135deg,#e0a93a,#c27c1a)}.qa.q2{background:linear-gradient(135deg,#1fb3a5,#137a8f)}.qa.q3{background:linear-gradient(135deg,#8b7cf6,#5b4cc4)}.qa.q4{background:linear-gradient(135deg,#f4845f,#c8553d)}
+.qa small{font-weight:400;opacity:.9;font-size:11.5px}
+.st{cursor:pointer;position:relative;overflow:hidden;border:0;color:var(--tx);text-align:start}
+.st.c1{background:color-mix(in srgb,var(--em) 22%,var(--bg2))}.st.c2{background:color-mix(in srgb,var(--tl) 22%,var(--bg2))}.st.c3{background:color-mix(in srgb,var(--vi) 24%,var(--bg2))}.st.c4{background:color-mix(in srgb,var(--am) 22%,var(--bg2))}
+.st.c1 b{color:var(--em)}.st.c2 b{color:var(--tl)}.st.c3 b{color:var(--vi)}.st.c4 b{color:var(--am)}
+[data-th=light] .st b{filter:brightness(.8)}
+.dinfo{text-align:center;margin-top:6px;min-height:52px}
+.hicon{width:30px;height:30px;border-radius:10px;display:inline-grid;place-items:center;font-size:16px;margin-inline-end:8px}
 .foot{text-align:center;color:var(--mu);font-size:13px;margin:18px 0 8px}
 </style>
 </head>
@@ -185,20 +204,24 @@ function home(){const mc=memCount(),pct=mc/N,t=TODAY(),A=st.act[t]||{m:0,r:0},g=
   const juzs=[...Array(30).keys()].filter(j=>fullCount(JS(j+1),JE(j+1))).length;
   const rem=N-mc,days=Math.ceil(rem/g),eta=new Date();eta.setDate(eta.getDate()+days);
   const nx=nextAyah();
-  let h='<div class="card"><div class="hero"><div class="ring"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="75" cy="75" r="62" fill="none" stroke="url(#gg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+C*(1-prog)+'"/><defs><linearGradient id="gg"><stop offset="0" stop-color="var(--gold)"/><stop offset="1" stop-color="var(--gr)"/></linearGradient></defs></svg><div class="c"><div><b>'+an(A.m)+'/'+an(g)+'</b><span class="mu">آيات اليوم</span></div></div></div><div style="width:100%">';
+  const hr=new Date().getHours(),greet=hr<12?"صباح الخير ☀️":hr<18?"طاب يومك 🌤️":"مساء الخير 🌙";
+  const dlq=dueList();
+  let h='<div class="card herocard"><div class="greet">السلام عليكم، '+greet+'</div><div class="mu" style="margin-bottom:12px">'+(prog>=1?"أتممت هدف اليوم، زادك الله توفيقًا.":"خطوة صغيرة كل يوم تصنع حافظًا بإذن الله.")+'</div><div class="hero"><div class="ring"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="75" cy="75" r="62" fill="none" stroke="url(#gg)" stroke-width="12" stroke-linecap="round" class="pr" stroke-dasharray="'+C+'" stroke-dashoffset="'+C+'" data-to="'+C*(1-prog)+'"/><defs><linearGradient id="gg"><stop offset="0" stop-color="var(--gold)"/><stop offset="1" stop-color="var(--gr)"/></linearGradient></defs></svg><div class="c"><div><b><span class="cnt" data-n="'+A.m+'">٠</span>/'+an(g)+'</b><span class="mu">آيات اليوم</span></div></div></div><div style="width:100%">';
   h+='<div class="h" style="margin-bottom:6px">'+(prog>=1?"ما شاء الله، أتممت وِرد اليوم 🌟":"وِرد اليوم")+'</div>';
   h+='<div class="flame">🔥 <b>'+an(streak())+'</b> '+(streak()==1?"يوم":"أيام")+' متتالية · مراجعات اليوم: '+an(A.r)+'</div>';
   if(nx>=0)h+='<div class="mu" style="margin:8px 0">التالي: سورة '+sname(SUR[nx])+'، الآية '+an(AYN[nx])+'</div><button class="btn g" data-go="'+nx+'">ابدأ الحفظ ←</button>';
   else h+='<div class="mu">الحمد لله، أتممت حفظ القرآن الكريم.</div>';
   h+='</div></div></div>';
-  h+='<div class="card"><div class="stats" style="grid-template-columns:repeat(4,minmax(0,1fr))">'+[[mc,"آية"],[pages,"صفحة"],[surs,"سورة"],[juzs,"جزءًا"]].map(([v,l])=>'<div class="st"><b>'+an(v)+'</b><span>'+l+' محفوظة</span></div>').join("")+'</div>';
+  const nxp=nx>=0?nx:SS[113];
+  h+='<div class="qas"><button class="qa q1" data-go="'+nxp+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">'+IC.mus+'</svg>تابع الحفظ<small>'+(nx>=0?sname(SUR[nx]):"—")+'</small></button><button class="qa q2" data-v="rev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">'+IC.rev+'</svg>المراجعة<small>'+(dlq.length?an(dlq.length)+" صفحات":"مكتملة ✓")+'</small></button><button class="qa q3" id="qListen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>استمع<small>الشريم</small></button><button class="qa q4" id="jumpB"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>انتقال<small>سورة أو صفحة</small></button></div>';
+  h+='<div class="card"><div class="stats" style="grid-template-columns:repeat(4,minmax(0,1fr))">'+[[mc,"آية","c1","mus"],[pages,"صفحة","c2","mus"],[surs,"سورة","c3","juz"],[juzs,"جزءًا","c4","juz"]].map(([v,l,c,go])=>'<button class="st '+c+'" data-v="'+go+'"><b class="cnt" data-n="'+v+'">٠</b><span>'+l+' محفوظة</span></button>').join("")+'</div>';
   h+='<div style="margin-top:12px"><div class="row" style="justify-content:space-between"><span class="mu">نسبة الحفظ</span><b style="color:var(--gold2)">'+an((pct*100).toFixed(1)).replace(".","٫")+'٪</b></div><div class="jc" style="padding:0;border:0;background:none;cursor:default"><div class="pb" style="height:9px"><i style="width:'+pct*100+'%"></i></div></div></div>';
   h+='<div class="mu" style="margin-top:10px">📅 الختم المتوقّع بإذن الله بمعدل '+an(g)+' آيات يوميًا: <b style="color:var(--tx)">'+hij(eta,{month:"long",year:"numeric"})+'</b> · '+greg(eta,{month:"long",year:"numeric"})+' م</div></div>';
   const dl=dueList(),dn0=(st.rd[t]||[]).length;
   h+='<div class="card"><div class="h">المراجعة الذكية <span class="mu">'+an(dn0)+' من '+an(dn0+dl.length)+' اليوم</span></div>'+(dl.length?'<div class="mu">صفحات حان وقت مراجعتها، والضعيف منها يتكرر عليك أكثر.</div><div class="row" style="margin-top:10px"><button class="btn g" data-v="rev">ابدأ المراجعة ('+an(dl.length)+')</button></div>':'<div class="mu">'+(memCount()?"لا توجد مراجعة مستحقة الآن، أحسنت 🌟":"تبدأ المراجعة تلقائيًا بعد أن تحفظ أول آياتك.")+'</div>')+'</div>';
   const wk=Object.keys(st.weak).map(Number).sort((a,b)=>a-b);
   if(wk.length)h+='<div class="card"><div class="h">نقاط الضعف <span class="mu">'+an(wk.length)+' آية</span></div>'+wk.slice(0,8).map(i=>'<button class="srow" data-go="'+i+'"><span style="color:#e5534b">⚠</span><span class="snm" style="font-size:18px">'+esc(QT[i].split(" ").slice(0,4).join(" "))+'…</span><span class="mu" style="font-size:12.5px">'+sname(SUR[i])+' '+an(AYN[i])+'</span></button>').join("")+'</div>';
-  h+='<div class="card"><div class="h">خريطة الأجزاء <span class="mu">اضغط على الجزء</span></div><div class="dwrap">'+donut(pct)+'</div></div>';
+  h+='<div class="card"><div class="h">خريطة الأجزاء <span class="mu">اضغط على الجزء</span></div><div class="dwrap">'+donut(pct)+'<div class="dinfo" id="dinfo"><span class="mu">اضغط على أي جزء لترى تفاصيله</span></div></div></div>';
   h+='<div class="card"><div class="h">سجل الالتزام <span class="mu">آخر ٢٠ أسبوعًا</span></div><div class="heat">'+heat()+'</div><div class="row mu" style="margin-top:8px;font-size:12px">أقل <i style="width:12px;height:12px;border-radius:3px;background:var(--bg2);border:1px solid var(--line);display:inline-block"></i><i style="width:12px;height:12px;border-radius:3px;background:var(--gr);display:inline-block"></i> أكثر</div></div>';
   const nb=Object.keys(st.badges).length;
   h+='<div class="card"><div class="h">الأوسمة <span class="mu">'+an(nb)+' من '+an(BADGES.length)+'</span></div><div class="bgrid">'+BADGES.map((b,k)=>'<div class="bd'+(st.badges[k]?" on":"")+'"><span>'+b[0]+'</span><b>'+b[1]+'</b><small>'+b[2]+'</small></div>').join("")+'</div></div>';
@@ -210,10 +233,10 @@ function donut(pct){const cx=160,cy=160,R=150,r=98;let s='<svg id="donut" viewBo
   for(let j=1;j<=30;j++){const lo=JS(j),hi=JE(j);let m=0;for(let i=lo;i<=hi;i++)if(st.mem[i])m++;const p=m/(hi-lo+1);
     const a0=(j-1)*12+.8,a1=j*12-.8,P=(rad,a)=>{const t=(a-90)*Math.PI/180;return[cx+rad*Math.cos(t),cy+rad*Math.sin(t)];};
     const [x1,y1]=P(R,a0),[x2,y2]=P(R,a1),[x3,y3]=P(r,a1),[x4,y4]=P(r,a0);
-    const col=p>=1?"var(--gold2)":p>0?"var(--gr)":"var(--bg2)";
+    const hue=150+(j-1)*6,col=p>=1?"hsl("+hue+" 65% 55%)":p>0?"hsl("+hue+" 60% 50%)":"var(--bg2)";
     s+='<path data-j="'+j+'" d="M'+x1+' '+y1+'A'+R+' '+R+' 0 0 1 '+x2+' '+y2+'L'+x3+' '+y3+'A'+r+' '+r+' 0 0 0 '+x4+' '+y4+'Z" fill="'+col+'" fill-opacity="'+(p>0&&p<1?.35+.65*p:1)+'" stroke="var(--line)"/>';
-    const [tx,ty]=P((R+r)/2,(a0+a1)/2);s+='<text x="'+tx+'" y="'+ty+'" text-anchor="middle" dominant-baseline="central" font-size="13" fill="'+(p>=1?"#1d1606":"var(--tx)")+'" pointer-events="none" font-family="TJ">'+an(j)+'</text>';}
-  s+='<text x="160" y="150" text-anchor="middle" font-size="40" font-weight="700" fill="var(--gold2)" font-family="TJ">'+an(Math.round(pct*100))+'٪</text><text x="160" y="188" text-anchor="middle" font-size="15" fill="var(--mu)" font-family="TJ">من القرآن الكريم</text></svg>';return s;}
+    const [tx,ty]=P((R+r)/2,(a0+a1)/2);s+='<text x="'+tx+'" y="'+ty+'" text-anchor="middle" dominant-baseline="central" font-size="13" fill="'+(p>=1?"#062018":"var(--tx)")+'" pointer-events="none" font-family="TJ">'+an(j)+'</text>';}
+  s+='<text x="160" y="150" text-anchor="middle" font-size="40" font-weight="700" fill="var(--gold2)" font-family="TJ">'+(pct>0&&pct<.1?an((pct*100).toFixed(1)).replace(".","٫"):an(Math.round(pct*100)))+'٪</text><text x="160" y="188" text-anchor="middle" font-size="15" fill="var(--mu)" font-family="TJ">من القرآن الكريم</text></svg>';return s;}
 function heat(){const t=TODAY();const[a,b,c]=t.split("-").map(Number);const d=new Date(a,b-1,c);const start=addD(t,-(7*19+d.getDay()));let h="";
   for(let k=0;k<140;k++){const x=addD(start,k);if(x>t){h+='<i style="visibility:hidden"></i>';continue;}const A=st.act[x],v=A?A.m+A.r:0;h+='<i class="'+(v>=8?"l3":v>=3?"l2":v>0?"l1":"")+(x==t?" td":"")+'" title="'+x+'"></i>';}return h;}
 // ===== juz =====
@@ -281,9 +304,16 @@ function settings(){let h='<div class="card"><div class="h">الإعدادات</
   app.innerHTML=h;}
 // ===== render & events =====
 function theme(){document.documentElement.dataset.th=st.th;document.querySelector('meta[name=theme-color]').content=st.th=="dark"?"#0a1730":"#efe6d2";}
-function render(){theme();hdr();nav();({home,mus:mushaf,rev:reviewView,juz:juzList,jz:()=>juz(vj),set:settings})[view]();if(PL.cur>=0)PL.hl();}
+function animate(){const rc=document.querySelector(".ring circle.pr");if(rc)requestAnimationFrame(()=>requestAnimationFrame(()=>{rc.style.strokeDashoffset=rc.dataset.to;}));
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll(".cnt").forEach(e=>{const n=+e.dataset.n;if(reduce||!n){e.textContent=an(n);return;}const t0=performance.now(),D=900;const f=t=>{const k=Math.min(1,(t-t0)/D),v=Math.round(n*(1-Math.pow(1-k,3)));e.textContent=an(v);if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);});}
+function render(){theme();hdr();nav();({home,mus:mushaf,rev:reviewView,juz:juzList,jz:()=>juz(vj),set:settings})[view]();if(view=="home")animate();if(PL.cur>=0)PL.hl();}
 document.addEventListener("click",e=>{const t=e.target;
-  const pth=t.closest("path[data-j],.jc[data-j]");if(pth){vj=+pth.dataset.j;go("jz");return;}
+  const jc=t.closest(".jc[data-j]");if(jc){vj=+jc.dataset.j;go("jz");return;}
+  const pth=t.closest("path[data-j]");if(pth){const j=+pth.dataset.j,lo=JS(j),hi=JE(j);let m=0;for(let i=lo;i<=hi;i++)if(st.mem[i])m++;
+    document.querySelectorAll("#donut path").forEach(x=>{x.style.stroke="";x.style.strokeWidth="";});pth.style.stroke="var(--gold2)";pth.style.strokeWidth="4";pth.parentNode.appendChild(pth);
+    const fs=SUR[lo],ls=SUR[hi];$("#dinfo").innerHTML='<b style="font-size:17px">الجزء '+an(j)+'</b> <span class="mu">· من سورة '+sname(fs)+(ls!=fs?' إلى سورة '+sname(ls):'')+'</span><div class="mu">محفوظ '+an(m)+' من '+an(hi-lo+1)+' آية ('+an(Math.round(m/(hi-lo+1)*100))+'٪)</div><button class="btn sm g" style="margin-top:6px" data-oj="'+j+'">افتح الجزء ←</button>';return;}
+  const oj=t.closest("[data-oj]");if(oj){vj=+oj.dataset.oj;go("jz");return;}
   const b=t.closest("button");
   if(b){const d=b.dataset;
     if(d.v){if(revQ){revQ=false;st.mode=0;save();}go(d.v);return;}
@@ -298,6 +328,7 @@ document.addEventListener("click",e=>{const t=e.target;
       case"fsm":st.fs=Math.max(20,st.fs-2);save();$("#qt").style.setProperty("--fs",st.fs+"px");return;
       case"playP":PL.play(pS(st.page),pE(st.page),st.arep);return;
       case"jumpB":case"jumpB2":jump();return;
+      case"qListen":{const nx=nextAyah(),sr=nx>=0?SUR[nx]:114;PL.play(SS[sr-1],sE(sr),1);toast("تلاوة سورة "+sname(sr));return;}
       case"revGo":{const L=dueList();if(L.length)startRev(L[0]);return;}
       case"memP":{const lo=pS(st.page),hi=pE(st.page),on=!fullCount(lo,hi);const n=mark(lo,hi,on);if(on&&n>0)toast("بارك الله فيك، أُضيفت "+an(n)+" آيات ✓");checkBadges();render();return;}
       case"pp":PL.a.paused?PL.a.play().catch(()=>{}):PL.a.pause();return;
